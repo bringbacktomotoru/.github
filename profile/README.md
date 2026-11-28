@@ -25,11 +25,11 @@ The [v0.0.1 archive](https://github.com/bringbacktomotoru/builds/releases/tag/v0
 
 ## How development fits together
 
-The repositories have separate responsibilities and histories. `game` preserves the Android client and its resources; `tools` contains the builder and reverse-engineering utilities; `offline` and `server` implement the two server options; and `builds` owns the APK build/release workflow and downloadable APK archive. Changes are made and reviewed in the repository that owns the code. When a change crosses a repository boundary, update and test the consuming repository's pinned dependency as part of that work.
+The repositories have separate responsibilities and histories. Changes are made and reviewed in the repository that owns the code. When a change crosses a repository boundary, test the client, builder, and affected server together.
 
-The APK builder consumes a verified original base APK and a pinned `tools` revision. `tools` in turn pins `offline` as a submodule, so an offline APK is reproducible from recorded source revisions rather than whichever upstream commits happen to be newest. Builds should record the tools revision; update its pin deliberately and verify the resulting variants before publishing.
+Each run in `builds` resolves the current `tools/main` and `offline/main` once, verifies the archived base APK, and builds every variant from that source snapshot. Artifacts and published releases record both source SHAs in `source-revisions.txt`. The `offline` submodule pin in `tools` still provides a reproducible starting point for local tools checkouts.
 
-The planned cross-repository dispatch contract is for `tools`, `offline`, and `server` to notify `builds` when their `main` branch changes. The event is named `upstream-changed` and carries `repo` and `sha` in its payload. `builds` can then build and verify against that exact upstream revision. This is a build/verification signal, not a release: upstream changes do not need to publish a build for every commit, and an event does not publish an APK release.
+After CI passes on `main`, `tools`, `offline`, and `server` notify `builds` using the `upstream-changed` event with `repo` and `sha` in its payload. Those fields identify what triggered the run; the source manifest identifies what was actually compiled. Tomoserver runs separately and is not bundled into the online APK. See the [build workflow setup](https://github.com/bringbacktomotoru/builds#readme) for credentials and configuration.
 
 ## Builds, snapshots, and releases
 
