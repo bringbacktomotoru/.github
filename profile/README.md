@@ -2,7 +2,7 @@
 
 We preserve the Android edition of **Tomotoru** (*Hello Kitty Happy Life*), originally released by CyberStep, and work to make it playable again.
 
-[Project website](https://bringbacktomotoru.github.io/) · [Android releases](https://github.com/bringbacktomotoru/builds/releases) · [Technical wiki](https://github.com/bringbacktomotoru/game/wiki)
+[Project website](https://bringbacktomotoru.github.io/) · [Android releases](https://github.com/bringbacktomotoru/builds/releases) · [Preserved game files](https://github.com/bringbacktomotoru/game)
 
 ## Play Tomotoru
 
