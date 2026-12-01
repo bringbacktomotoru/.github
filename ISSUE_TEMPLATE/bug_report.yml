@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible problem in a project repository
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "For security vulnerabilities, do not open a public issue. See the organization Security policy."
+  - type: input
+    id: repository
+    attributes:
+      label: Affected repository
+      description: Which repository contains the affected component?
+      placeholder: bringbacktomotoru/game
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Include a release version, tag, or commit SHA if known.
+    validations:
+      required: false
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: List the steps and relevant environment details.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove secrets and personal information before sharing.
+    validations:
+      required: false

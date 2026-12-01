@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an improvement for a project repository
+labels: ["enhancement"]
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Relevant repository
+      description: Which repository would this change affect?
+      placeholder: bringbacktomotoru/tools
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your request related to a problem?
+      description: Describe the need or problem this would address.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Describe the solution you'd like
+      description: Explain the change you are proposing.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe other approaches you considered, if any.
+    validations:
+      required: false
